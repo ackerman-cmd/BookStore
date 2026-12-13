@@ -50,7 +50,7 @@ export function CartPage() {
                       ))}
                     </select>
                   </label>
-                  <strong className="sales-line-total">{book ? money(lineTotal) : '—'}</strong>
+                  {book && <strong className="sales-line-total">{money(lineTotal)}</strong>}
                   <button className="sales-remove" type="button" onClick={() => remove(productId)} aria-label={`Удалить ${book?.title ?? 'недоступную книгу'} из корзины`}>
                     Удалить
                   </button>

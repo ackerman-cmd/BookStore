@@ -14,5 +14,5 @@ export function dateTime(iso: string) {
 }
 
 export function useTitle(title: string) {
-  useEffect(() => { document.title = `${title} — Переплёт` }, [title])
+  useEffect(() => { document.title = `${title} | Переплёт` }, [title])
 }

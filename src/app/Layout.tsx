@@ -21,7 +21,7 @@ export function Layout() {
       <a className="skip" href="#content">К содержанию</a>
       <header className="masthead">
         <div className="shell masthead-inner">
-          <Link to="/" className="wordmark" aria-label="Переплёт — в каталог">
+          <Link to="/" className="wordmark" aria-label="Переплёт, перейти в каталог">
             <img src="/mark.svg" width="40" height="40" alt="" />
             <span>Переплёт</span>
           </Link>

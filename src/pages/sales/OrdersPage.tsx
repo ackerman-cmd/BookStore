@@ -27,7 +27,7 @@ export function OrdersPage() {
               <div>
                 <h2>Заказ № {order.id}</h2>
                 <p><time dateTime={order.createdAt}>{dateTime(order.createdAt)}</time></p>
-                <p>Позиций в заказе — {order.items.length}</p>
+                <p>Позиций в заказе: {order.items.length}</p>
               </div>
               <div className="sales-order-card-total">
                 <strong>{money(order.total)}</strong>

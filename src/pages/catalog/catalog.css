@@ -147,4 +147,7 @@
   .catalog-toolbar select { padding: .5rem; }
   .product-actions .button { flex: 1; min-width: 10rem; }
 }
-@media (prefers-reduced-motion: reduce) { .book-cover { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .book-cover { transition: none; }
+  .book-cover-link:hover .book-cover { transform: none; }
+}

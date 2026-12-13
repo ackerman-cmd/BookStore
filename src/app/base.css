@@ -37,6 +37,20 @@ main:focus { outline: none; }
 .button.secondary { color: var(--ink); background: transparent; border-color: #93a49c; }
 .button.secondary:hover { color: #153b35; background: #e4eae3; }
 .button:disabled { color: #52645c; background: #e5e9e3; border-color: #d3dad1; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(button:enabled, a.button, .nav-cart) {
+    transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 100ms ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :where(button.button:enabled, a.button, .nav-cart):hover {
+      box-shadow: 0 2px 6px rgb(21 59 53 / 16%);
+    }
+  }
+  :where(button:enabled, a.button, .nav-cart):active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+}
 .text-link { color: var(--ink); text-underline-offset: 4px; font-weight: 600; }
 .page-title, .empty-state h1 { margin: 0; color: var(--ink); font: 500 clamp(38px, 5vw, 68px)/1.07 Georgia, "Times New Roman", serif; letter-spacing: -.045em; overflow-wrap: anywhere; }
 .empty-state { text-align: center; border: 1px solid var(--line); border-radius: 12px; background: white; padding: clamp(24px, 6vw, 75px) 16px; }
