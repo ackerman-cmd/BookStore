@@ -17,7 +17,7 @@ if (!root) throw new Error('В документе отсутствует кор�
 
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter useTransitions={false}>
       <ShopProvider>
         <Routes>
           <Route element={<Layout />}>
@@ -34,4 +34,3 @@ createRoot(root).render(
     </BrowserRouter>
   </StrictMode>,
 )
-

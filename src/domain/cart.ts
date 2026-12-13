@@ -2,7 +2,7 @@ import type { Book, CartLine, CartSummary } from './types';
 
 export function discountPercent(book: Book): number {
   if (book.oldPrice === null || book.oldPrice <= book.price) return 0;
-  return Math.round((1 - book.price / book.oldPrice) * 100);
+  return Math.round((book.oldPrice - book.price) * 100 / book.oldPrice);
 }
 
 function validQuantity(quantity: number): boolean {

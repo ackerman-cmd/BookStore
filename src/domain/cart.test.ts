@@ -45,6 +45,7 @@ describe('cart domain', () => {
 
   it('derives percentage only from a genuine old price', () => {
     expect(discountPercent(book)).toBe(20);
+    expect(discountPercent({ ...book, price: 185, oldPrice: 200 })).toBe(8);
     expect(discountPercent({ ...book, oldPrice: null })).toBe(0);
     expect(discountPercent({ ...book, oldPrice: 700 })).toBe(0);
   });
