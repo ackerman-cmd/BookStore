@@ -4,7 +4,7 @@
 
 ## Запуск
 
-Нужны Git, Node.js 22.12 или новее в ветке 22 (также подходит Node.js 24 LTS) и npm. Команды для чистой машины:
+Нужны Git, Node.js 22.13 или новее в ветке 22 (также подходит Node.js 24 LTS) и npm. Команды для чистой машины:
 
 ```sh
 git clone --branch feature/bookstore https://github.com/ackerman-cmd/BookStore.git
