@@ -19,4 +19,3 @@ export function useShop(): Shop {
   if (!shop) throw new Error('Для работы магазина нужен ShopProvider')
   return shop
 }
-

@@ -82,4 +82,3 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     </ShopContext.Provider>
   )
 }
-
