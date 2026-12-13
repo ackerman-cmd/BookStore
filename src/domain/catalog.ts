@@ -46,7 +46,7 @@ export function writeCatalogFilters(filters: CatalogFilters): URLSearchParams {
 }
 
 export function filterBooks(books: readonly Book[], filters: CatalogFilters): Book[] {
-  const query = filters.query.trim().toLocaleLowerCase('ru')
+  const query = filters.query.trim().toLocaleLowerCase('ru').replaceAll('ё', 'е')
   const comparisons: Record<CatalogSort, (left: Book, right: Book) => number> = {
     title: (left, right) => left.title.localeCompare(right.title, 'ru'),
     'price-asc': (left, right) => left.price - right.price,
@@ -55,7 +55,7 @@ export function filterBooks(books: readonly Book[], filters: CatalogFilters): Bo
     year: (left, right) => right.year - left.year,
   }
   return books.filter((book) =>
-    (!query || `${book.title} ${book.author}`.toLocaleLowerCase('ru').includes(query)) &&
+    (!query || `${book.title} ${book.author}`.toLocaleLowerCase('ru').replaceAll('ё', 'е').includes(query)) &&
     (filters.genres.length === 0 || book.genres.some((genre) => filters.genres.includes(genre))) &&
     (filters.minPrice === null || book.price >= filters.minPrice) &&
     (filters.maxPrice === null || book.price <= filters.maxPrice) &&

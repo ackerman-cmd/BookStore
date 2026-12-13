@@ -1,0 +1,150 @@
+.catalog-intro { margin: 2rem 0 2.5rem; }
+.catalog-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2.5rem; }
+.catalog-filters { align-self: start; padding: 1.25rem 1.25rem 1.5rem 0; border-top: 2px solid #153b35; }
+.filters-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+.filters-heading h2 { font-size: 1.125rem; margin: 0; }
+.filters-heading button { font-size: .8125rem; }
+.filters-reset { border: 0; background: transparent; padding: .5rem 0 .5rem .5rem; text-decoration: underline; min-height: 2.5rem; }
+.filters-reset:hover { text-decoration-thickness: 2px; }
+.mobile-filters-toggle { display: none; }
+.catalog-filters fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+.catalog-filters legend { font-weight: 650; margin-bottom: .75rem; }
+.filter-check { display: flex; gap: .625rem; align-items: center; font-size: .9375rem; padding: .375rem 0; cursor: pointer; }
+.filter-check input { width: 1.0625rem; height: 1.0625rem; flex-shrink: 0; accent-color: #153b35; margin: 0; }
+.price-range { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.price-range label { min-width: 0; display: grid; gap: .375rem; font-size: .8125rem; color: #52635c; }
+.price-range input { width: 100%; min-width: 0; padding: .625rem .5rem; }
+.stock-filter { border-top: 1px solid #d6ddd4; padding-top: 1.25rem; }
+.catalog-results { min-width: 0; }
+.catalog-search { display: flex; gap: .75rem; align-items: center; background: white; border: 1px solid #b7c5bc; border-radius: .375rem; padding: 0 1rem; }
+.search-symbol { position: relative; width: 1rem; height: 1rem; border: 2px solid #153b35; border-radius: 50%; flex-shrink: 0; margin-right: .25rem; }
+.search-symbol::after { content: ''; position: absolute; width: .5rem; height: 2px; background: #153b35; right: -.375rem; bottom: -.1875rem; transform: rotate(45deg); }
+.catalog-search input { width: 100%; border: 0; background: transparent; padding: .9375rem 0; min-width: 0; border-radius: 0; }
+.catalog-search:focus-within { outline: 2px solid #153b35; outline-offset: 3px; }
+.catalog-search input:focus-visible { outline: none; }
+.catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.25rem 0 1.5rem; font-size: .875rem; }
+.catalog-toolbar p { margin: 0; color: #52635c; }
+.catalog-toolbar strong { color: #153b35; margin-left: .25rem; }
+.catalog-toolbar label { display: flex; align-items: center; gap: .75rem; color: #52635c; }
+.catalog-toolbar select { padding: .5rem .75rem; max-width: 100%; color: #153b35; background: transparent; }
+.book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+.book-card { min-width: 0; display: flex; flex-direction: column; }
+.book-cover-link { display: block; position: relative; text-decoration: none; }
+.book-cover, .book-cover-image { aspect-ratio: 3 / 4; width: 100%; }
+.book-cover-image { display: block; object-fit: cover; border-radius: .125rem .375rem .375rem .125rem; }
+.book-cover {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.25rem 1rem 1.5rem;
+  border-radius: .125rem .375rem .375rem .125rem;
+  background: #153b35;
+  color: #f6f7f3;
+  box-shadow: inset 6px 0 0 #00000018, 2px 3px 4px #153b3510;
+  transition: transform 160ms ease;
+}
+.book-cover-link:hover .book-cover { transform: translateY(-4px); }
+.cover-author { position: relative; z-index: 1; font-size: .75rem; font-weight: 500; max-width: 95%; }
+.cover-title { position: relative; z-index: 1; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.25rem, 2.1vw, 2rem); line-height: 1.05; font-weight: 700; margin-top: .75rem; overflow-wrap: anywhere; }
+.cover-publisher { font-size: .625rem; letter-spacing: .15em; margin-top: auto; padding-top: 1.5rem; position: relative; z-index: 1; }
+.cover-art { position: absolute; width: 9rem; height: 9rem; bottom: -1.5rem; right: -2rem; border: 1.5rem solid #f6cb65; border-radius: 50%; opacity: .8; }
+.cover-pine .cover-art { width: 12rem; height: 12rem; border-width: 1px; box-shadow: 0 0 0 1rem #f6cb6533, 0 0 0 2rem #f6cb651a; }
+.cover-coral { background: #b94435; color: #fff7ea; }
+.cover-coral .cover-art { transform: rotate(35deg); border-radius: 0; width: 7rem; height: 12rem; bottom: -3rem; right: 1rem; border-width: .75rem; }
+.cover-blue { background: #2c5482; color: #f8f2de; }
+.cover-blue .cover-art { border-radius: 50% 50% 0 0; height: 10rem; right: 1rem; bottom: -2rem; width: 8rem; border: 0; background: #a3c4b5; }
+.cover-wine { background: #6e3045; color: #f6cb65; }
+.cover-wine .cover-art { border: 1px solid #f6cb65; border-radius: 0; transform: rotate(45deg); right: 1rem; bottom: -4rem; box-shadow: 0 0 0 .75rem #f6cb6530, 0 0 0 1.5rem #f6cb6515; }
+.cover-ochre { background: #f6cb65; color: #153b35; }
+.cover-ochre .cover-art { border-color: #153b35; width: 10rem; height: 10rem; right: -3rem; bottom: -3rem; border-width: 2rem; }
+.cover-mint { background: #a3c4b5; color: #153b35; }
+.cover-mint .cover-art { background: #153b35; border: 0; width: 12rem; height: 4rem; transform: rotate(-35deg); bottom: 1.5rem; right: -3rem; border-radius: 0; opacity: .9; }
+.cover-sand { background: #d7c3a3; color: #153b35; }
+.cover-sand .cover-art { width: 10rem; height: 10rem; border: 1px solid #153b35; right: -3rem; bottom: -3rem; box-shadow: 0 0 0 .75rem #153b3520, 0 0 0 1.5rem #153b3515; }
+.book-discount { position: absolute; right: .75rem; bottom: .75rem; padding: .25rem .5rem; background: #f6cb65; color: #153b35; font-size: .8125rem; font-weight: 700; border-radius: .25rem; }
+.book-card-info { display: flex; flex-direction: column; flex: 1; padding-top: 1rem; }
+.book-rating { font-size: .8125rem; font-weight: 600; }
+.book-rating > span:first-child { color: #986a10; margin-right: .25rem; }
+.book-year { color: #52635c; font-weight: 400; }
+.book-card h2 { font-size: 1rem; line-height: 1.35; margin: .5rem 0 .25rem; }
+.book-card h2 a { color: #153b35; text-decoration: none; }
+.book-card h2 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.book-author { font-size: .875rem; color: #52635c; margin: 0 0 1rem; }
+.book-card-bottom { margin-top: auto; }
+.book-price { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.book-price strong { font-size: 1.125rem; }
+.book-price del { color: #52635c; font-size: .8125rem; }
+.card-add { width: 100%; font-size: .875rem; padding: .6875rem .5rem; }
+.out-of-stock { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; background: #e9ede6; color: #52635c; border-radius: .375rem; font-size: .875rem; }
+.range-hint { color: #8b332c; font-size: .8125rem; line-height: 1.5; }
+.product-back { display: inline-block; margin: 1.5rem 0 2rem; }
+.product-layout { display: grid; grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; padding-bottom: 3rem; }
+.product-cover .book-cover { padding: 2rem; }
+.product-cover .cover-title { font-size: clamp(2rem, 3.5vw, 3rem); }
+.product-cover .cover-author { font-size: 1rem; }
+.product-cover .cover-art { transform: scale(1.5); transform-origin: bottom right; }
+.product-genres { color: #52635c; font-size: .875rem; margin: 0 0 1rem; }
+.product-details .page-title { margin-bottom: .75rem; }
+.product-author { font-size: 1.25rem; margin: 0 0 1rem; color: #52635c; }
+.product-rating { font-size: .875rem; margin: 0 0 1.5rem; }
+.product-rating span { color: #986a10; }
+.product-description { line-height: 1.8; max-width: 65ch; }
+.book-facts { margin: 1.5rem 0 2rem; }
+.book-facts > div { display: flex; gap: 1.5rem; padding: .5rem 0; font-size: .875rem; }
+.book-facts dt { min-width: 7rem; color: #52635c; }
+.book-facts dd { margin: 0; overflow-wrap: anywhere; }
+.product-purchase { border-top: 1px solid #d6ddd4; padding-top: 1.5rem; }
+.product-price { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.product-price strong { font-size: 2rem; }
+.product-price del { color: #52635c; }
+.product-discount { border-radius: .25rem; background: #f6cb65; color: #153b35; padding: .375rem .5rem; font-size: .8125rem; font-weight: 600; }
+.availability { font-size: .875rem; color: #225d45; }
+.product-actions { display: flex; align-items: end; gap: 1rem; margin-top: 1.25rem; }
+.product-actions label { display: grid; gap: .5rem; font-size: .875rem; }
+.product-actions select { min-width: 6rem; padding: .75rem; }
+.product-actions .button { min-height: 2.875rem; }
+.product-cart-note { font-size: .875rem; color: #52635c; min-height: 1.5rem; }
+.product-unavailable { color: #8b332c; font-size: .9375rem; margin-top: 1rem; }
+@media (min-width: 1500px) { .book-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .catalog-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 1.5rem; } .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cover-title { font-size: 1.75rem; } }
+@media (max-width: 700px) {
+  .catalog-intro { margin: .5rem 0 1.5rem; }
+  .catalog-layout { display: flex; flex-direction: column; gap: 1rem; }
+  .catalog-filters { width: 100%; padding: .5rem 0; }
+  .catalog-filters fieldset:first-of-type { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  .catalog-filters fieldset { margin-bottom: 1rem; }
+  .catalog-filters legend { margin-bottom: .5rem; }
+  .filters-heading { margin-bottom: 0; }
+  .filters-title { display: none; }
+  .mobile-filters-toggle { display: inline-flex; gap: .75rem; align-items: center; border: 0; color: #153b35; background: transparent; padding: .5rem 0; min-height: 2.5rem; font-size: 1rem; font-weight: 650; }
+  .mobile-filters-toggle::after { content: ''; width: .4375rem; height: .4375rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-.125rem); }
+  .mobile-filters-toggle[aria-expanded='true']::after { transform: rotate(225deg) translateY(-.125rem); }
+  .filters-content[data-expanded='false'] { display: none; }
+  .filters-content[data-expanded='true'] { padding-top: 1rem; }
+  .price-range { max-width: 24rem; }
+  .stock-filter { border-top: 0; padding-block: .375rem; }
+  .catalog-toolbar { align-items: start; }
+  .catalog-toolbar label { display: grid; gap: .5rem; }
+  .catalog-toolbar p { padding-top: .25rem; }
+  .book-grid { gap: 2rem 1rem; }
+  .cover-title { font-size: 1.5rem; }
+  .product-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .product-cover { width: 100%; max-width: 320px; margin: 0 auto; }
+  .product-cover .cover-title { font-size: 2.5rem; }
+  .product-actions { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .book-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .book-cover { padding: 2rem; }
+  .cover-title { font-size: 2.25rem; }
+  .cover-author { font-size: 1rem; }
+  .cover-art { transform: scale(1.5); transform-origin: bottom right; }
+  .book-card h2 { font-size: 1.125rem; }
+  .book-card-bottom { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: .75rem; }
+  .book-price { margin-bottom: 0; }
+  .catalog-toolbar { font-size: .8125rem; }
+  .catalog-toolbar select { padding: .5rem; }
+  .product-actions .button { flex: 1; min-width: 10rem; }
+}
+@media (prefers-reduced-motion: reduce) { .book-cover { transition: none; } }
