@@ -1,46 +1,69 @@
-# Getting Started with Create React App
+# Книжный магазин «Переплёт»
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Учебный магазин на React и TypeScript. Каталог, корзина, оформление и история работают в браузере. В каталоге 32 книги, 27 авторов и семь жанров. Выбор доставки используется только для проверки полей формы. Приложение не передаёт контактные данные и не принимает оплату.
 
-## Available Scripts
+## Запуск
 
-In the project directory, you can run:
+Нужны Git, Node.js 22.13 или новее в ветке 22 (также подходит Node.js 24 LTS) и npm. Команды для чистой машины:
 
-### `npm start`
+```sh
+git clone --branch feature/bookstore https://github.com/ackerman-cmd/BookStore.git
+cd BookStore
+npm install
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Откройте адрес из терминала, обычно `http://localhost:5173`. Для повторных запусков из установленного проекта достаточно `npm run dev`. Чтобы установить точные версии из `package-lock.json`, можно использовать `npm ci`.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| Команда | Результат |
+| --- | --- |
+| `npm run lint` | ESLint проверяет TypeScript, правила хуков, явный `any` и утверждения типов |
+| `npm test` | Vitest один раз выполняет тесты каталога, корзины, валидации, заказов и хранения |
+| `npm run build` | TypeScript проверяет проект в режиме `strict`, затем Vite создаёт статическую сборку в `dist/` |
 
-### `npm test`
+## Где что лежит
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Путь | Назначение |
+| --- | --- |
+| `src/data/books.json` | Единственный источник ассортимента. Для изменения цены, остатков или состава отредактируйте JSON и пересоберите приложение |
+| `src/domain/` | Типы и чистые функции поиска, сортировки, расчёта корзины, проверки покупателя и создания заказа |
+| `src/storage/` | Проверка полей каталога и сохранённых данных, чтение и запись `localStorage` |
+| `src/app/` | React Context связывает действия экранов с доменом и хранилищем. Здесь же находятся общий каркас и форматирование |
+| `src/pages/` | Экраны каталога, книги, корзины, оформления и заказов |
+| `src/main.tsx` | Точка входа и маршруты React Router |
 
-### `npm run build`
+У каждой книги постоянный `id`, цена в целых рублях и массив жанров из справочника в `src/domain/catalog.ts`. При отсутствии скидки `oldPrice` равен `null`. Процент вычисляется из разницы цен. Поле `cover` принимает цвет типографической обложки, например `#153b35`. Для изображения положите файл в `public/covers/` и укажите путь вида `/covers/onegin.jpg`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Каталог хранит запрос в `q`, жанры в повторяемом `genre`, границы цены в `min` и `max`, наличие в `stock=1`, сортировку в `sort`. Несколько жанров включают книги любого из выбранных жанров. Остальные фильтры применяются одновременно. Например, `/?genre=Классика&stock=1&sort=price-asc` открывает доступную классику от дешёвой к дорогой.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Корзина и заказы
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Ключи объявлены в `src/storage/persistence.ts`. Данные принадлежат конкретному браузеру и адресу приложения, включая порт.
 
-### `npm run eject`
+| Ключ | Содержимое |
+| --- | --- |
+| `polka.cart` | Массив пар `productId` и `quantity`. Итоги пересчитываются по актуальному каталогу |
+| `polka.orders` | Номер, дата ISO, снимок покупателя, названия, авторы, цены и количества книг, итог покупки |
+| `polka.purchase` | Временная запись при оформлении. Если запись прервалась между обновлением истории и очисткой корзины, приложение читает уже согласованный результат из этого ключа |
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Одна позиция может содержать от 1 до 10 экземпляров. Если книга исчезла из продажи, её строку можно уменьшить или удалить. Для оформления такую строку нужно удалить. Телефон приводится к виду `+79991234567`. При самовывозе город и адрес исключаются из объекта покупателя.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Сверх минимума реализованы поиск с учётом вариантов «ё/е», возврат к подборке из карточки, синхронизация вкладок через событие `storage` и восстановление незавершённой записи покупки. На `localhost` и HTTPS в браузерах с Web Locks изменения из нескольких вкладок выполняются по очереди.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Сценарий проверки перед защитой
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Откройте магазин в новом приватном окне. Для проверки восстановления используйте один и тот же адрес и порт.
 
-## Learn More
+1. В каталоге выберите «Классика», «Только в наличии» и «Сначала дешевле». Обновите страницу. Проверьте порядок и выбранные фильтры.
+2. Откройте «Белые ночи», добавьте два экземпляра, вернитесь к подборке ссылкой «В каталог». Добавьте «Евгений Онегин» с карточки.
+3. Откройте корзину, увеличьте количество «Белых ночей» до трёх и удалите вторую книгу. Три экземпляра стоят 1 470 ₽ до скидки. Скидка составляет 300 ₽, к оплате остаётся 1 170 ₽.
+4. Обновите страницу и убедитесь, что строка и итог сохранились.
+5. Перейдите к оформлению. Отправьте пустую форму. Ошибки появятся у имени, email и телефона.
+6. Введите тестовые контакты, выберите «Доставка», укажите город и оставьте адрес пустым. Проверьте ошибку адреса.
+7. Переключитесь на «Самовывоз» и подтвердите заказ. Проверьте номер, состав, телефон, способ получения и пустую корзину.
+8. Купите ещё одну книгу с теми же контактами. Откройте историю и сравните номера двух заказов.
+9. Откройте `/product/nope`, `/order/nope` и `/missing`. Проверьте заголовки и ссылки для возврата.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Использование ИИ
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+ИИ помогал проектировать архитектуру и согласовывать технические решения по фильтрам в URL, хранению корзины и фиксации цен в заказе. Он также участвовал в написании компонентов и тестов и в прогоне сценария приёмки. Для самостоятельной проверки перед защитой воспроизведите сценарий выше и объясните путь одной покупки от формы до сохранённого снимка.
